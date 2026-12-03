@@ -81,8 +81,8 @@ ON_MOD_PRELOAD()
     void* hGTASA = aml->GetLibHandle("libGTASA.so");
     if (!hGTASA) { logger->Error("libGTASA.so not found"); return; }
 
-    void* fire   = aml->GetSym(hGTASA, "_ZN7CWeapon4FireEP4CPedP7CVectorS3_P7CEntityS3_S3_");
-    void* getWpn = aml->GetSym(hGTASA, "_ZN4CPad9GetWeaponEP4CPedb");
+    void* fire   = (void*)aml->GetSym(hGTASA, "_ZN7CWeapon4FireEP4CPedP7CVectorS3_P7CEntityS3_S3_");
+    void* getWpn = (void*)aml->GetSym(hGTASA, "_ZN4CPad9GetWeaponEP4CPedb");
     FindPlayerPed = (FindPlayerPedFn)aml->GetSym(hGTASA, "_Z13FindPlayerPedi");
 
     if (!fire || !getWpn || !FindPlayerPed)
